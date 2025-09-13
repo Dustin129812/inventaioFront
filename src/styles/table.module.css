@@ -1,0 +1,101 @@
+.container {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+}
+
+/* Input de búsqueda */
+.searchInput {
+  width: 250px;
+  padding: 8px 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  transition: all 0.2s ease-in-out;
+}
+
+.searchInput:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 4px rgba(0, 123, 255, 0.5);
+}
+
+/* Encabezado */
+.title {
+  margin: 15px 0;
+  color: #333;
+  text-align: left;
+}
+
+/* Tabla */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.thead {
+  background-color: #007bff;
+  color: white;
+}
+
+.th {
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.td {
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  color: #555;
+}
+
+/* Filas alternas */
+.trEven {
+  background-color: #fafafa;
+}
+
+/* Hover fila */
+.trHover {
+  transition: background 0.3s;
+}
+
+.trHover:hover {
+  background-color: #f1f1f1;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 15px;
+  gap: 12px;
+}
+
+.pageButton {
+  padding: 8px 14px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.pageButton:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.pageButton:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+.pageInfo {
+  font-weight: 500;
+  color: #333;
+}
