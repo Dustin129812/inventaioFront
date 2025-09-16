@@ -1,0 +1,45 @@
+.container {
+    display: flex;
+    flex-direction: column;
+  gap: 12px; /* similar a gap-3 en Tailwind */
+    max-width: 400px;
+    padding: 16px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.select, 
+.inputDate {
+    border: 1px solid #ccc;
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.dateContainer {
+    display: flex;
+    gap: 8px;
+}
+
+.button {
+    padding: 8px 16px;
+    border-radius: 8px;
+    color: white;
+  background-color: #28a745; /* verde */
+    border: none;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.button:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+}

@@ -1,4 +1,4 @@
-'use client'; // necesario para usar hooks y estado
+'use client';
 import styles from '../styles/login.module.css';
 import { useState } from 'react';
 import { login } from '@/sevice/authService'; 

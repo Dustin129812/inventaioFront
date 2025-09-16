@@ -12,6 +12,12 @@ export default function Drawer() {
                     <li>
                         <Link href="/productos">Productos</Link>
                     </li>
+                    <li>
+                        <Link href="/ingresos">Ingresos</Link>
+                    </li>
+                    <li>
+                        <Link href="/envios">Envios</Link>
+                    </li>
                 </ul>
             </nav>
         </div>

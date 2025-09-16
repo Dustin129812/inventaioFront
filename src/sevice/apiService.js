@@ -18,3 +18,103 @@ try {
         return []; // Devuelve un arreglo vacío si hay error
     }
 };
+
+export const postIngresos=async(data)=>{
+const response=await fetch(`${API_URL}/ingresos`,{
+    method:'POST',
+    credentials:'include',
+    headers: {
+    "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+    });
+
+    if (!response.ok) {
+    throw new Error("Error al registrar el envío");
+    }
+
+    return response.json();
+}
+
+export const postEnvios=async(data)=>{
+    const response = await fetch(`${API_URL}/envios`, {
+    method: "POST",
+    credentials: "include",
+    headers: {
+    "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+    });
+
+    if (!response.ok) {
+    throw new Error("Error al registrar el envío");
+    }
+
+    return response.json();
+}
+
+export const getIngresos=async()=>{
+try {
+    const response = await fetch(`${API_URL}/ingresos`, {
+        method: 'GET',
+        credentials: 'include', 
+    });
+
+    if (!response.ok) {
+        throw new Error(`Error al obtener los ingresos: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return data;
+} catch (error) {
+        console.error(error);
+        return []; 
+    }
+};
+
+export const getEnvios=async()=>{
+try {
+    const response = await fetch(`${API_URL}/envios`, {
+        method: 'GET',
+        credentials: 'include', 
+    });
+
+    if (!response.ok) {
+        throw new Error(`Error al obtener los envios: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return data;
+} catch (error) {
+        console.error(error);
+        return []; 
+    }
+};
+
+export const expoExcel = async (data) => {
+    try {
+    const response = await fetch(`${API_URL}/expoExcel?tipo=${data.tipo}&fechaInicio=${data.fechaInicio}&fechaFin=${data.fechaFin}`, {
+        method: 'GET',
+        credentials: 'include', // si necesitas cookies
+    });
+
+    if (!response.ok) {
+        throw new Error(`Error en la descarga: ${response.status}`);
+    }
+
+    // Crear blob y descargar automáticamente
+    const blob = await response.blob();
+    const downloadUrl = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = downloadUrl;
+    a.download = `reporte_${data.tipo || 'excel'}.xlsx`;
+    document.body.appendChild(a);
+    a.click(); // esto dispara la descarga
+    a.remove();
+    window.URL.revokeObjectURL(downloadUrl);
+
+    } catch (error) {
+    console.error("Error al generar el reporte:", error);
+    alert("No se pudo generar el reporte. Revisa la conexión o el servidor.");
+    }
+};

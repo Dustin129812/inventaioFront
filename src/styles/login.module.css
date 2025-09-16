@@ -1,68 +1,46 @@
-.container {
-  font-family: Arial, sans-serif;
-  margin: 20px;
+.loginContainer {
+  background: #fff;
+  padding: 40px 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  width: 350px;
+  text-align: center;
+  margin: auto;
+  margin-top: 10%;
 }
 
-/* Input de búsqueda */
-.searchInput {
-  width: 250px;
-  padding: 8px 12px;
-  margin-bottom: 15px;
+.title {
+  margin-bottom: 24px;
+  color: #002B5B;
+}
+
+.input {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 10px 0;
   border: 1px solid #ccc;
   border-radius: 8px;
+  font-size: 16px;
+}
+
+.input:focus {
   outline: none;
-  transition: all 0.2s ease-in-out;
+  border-color: #93E286;
+  box-shadow: 0 0 5px rgba(147, 226, 134, 0.5);
 }
 
-.searchInput:focus {
-  border-color: #007bff;
-  box-shadow: 0 0 4px rgba(0, 123, 255, 0.5);
-}
-
-/* Encabezado */
-.title {
-  margin: 15px 0;
-  color: #333;
-  text-align: left;
-}
-
-/* Tabla */
-.table {
+.button {
   width: 100%;
-  border-collapse: collapse;
-  margin-top: 10px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-/* Encabezado de la tabla */
-.thead {
-  background-color: #007bff;
+  padding: 12px 15px;
+  margin-top: 15px;
+  background-color: #002B5B;
   color: white;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
 }
 
-.th {
-  padding: 12px;
-  text-align: left;
-  font-weight: 600;
-  text-transform: capitalize;
-}
-
-/* Filas */
-.td {
-  padding: 10px;
-  border-bottom: 1px solid #ddd;
-  color: #555;
-}
-
-/* Hover en filas */
-.trHover:hover {
-  background-color: #f1f1f1;
-  transition: background 0.3s;
-}
-
-/* Alternar colores */
-.trEven {
-  background-color: #fafafa;
+.button:hover {
+  background-color: #001f45;
 }
