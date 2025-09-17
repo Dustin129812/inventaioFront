@@ -2,25 +2,70 @@
 import Layout from "../../layout/layout";
 import ReporteExcel from "../reporte/reporteExcel";
 import { useState } from "react";
+import { ImportExcel } from "@/sevice/apiService";
+import styles from "../../styles/inicio.module.css";
 
 
 export default function Inicio(){
     const[showModal,setShowModal]=useState(false)
+    const [excel,setExcel]=useState(null)
+
+    const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    setExcel(file);
+    if(file){
+        importar(file);
+    }
+};
+
+const importar = async (file) => {
+    try {
+        const response = await ImportExcel(file);
+        alert(response.message || "Importación exitosa");
+    } catch (err) {
+        alert(err.error || err.message);
+    }
+};
     return (
         <Layout>
-            <div>
-                <h1>Bienvenido a la página de inicio</h1>
-                    <div>
-                        <button onClick={() => setShowModal(true)}>
-                        Excel
-                        </button>
-                
-                        {showModal && (
+            <div className={styles.container}>
+                <h1 className={styles.title}>Bienvenido a la página de inicio</h1>
+
+                <div>
+                <button
+                    className={styles.button}
+                    onClick={() => setShowModal(true)}
+                >
+                    Reporte Excel
+                </button>
+
+                {showModal && (
+                    <div className={styles.modalOverlay}>
+                    <div className={styles.modalContent}>
                         <ReporteExcel onClose={() => setShowModal(false)} />
-                        )}
                     </div>
+                </div>
+                )}
             </div>
-        </Layout>
+            <br/>
+
+            <div>
+                <label htmlFor="excelUpload" className={styles.uploadBtn}>
+                    📂 Subir Excel
+                </label>
+
+                <input
+                    type="file"
+                    id="excelUpload"
+                    accept=".xls,.xlsx"
+                    style={{ display: "none" }}
+                    onChange={handleFileChange}
+                />
+
+                {excel && <p className={styles.fileName}>Archivo seleccionado: {excel.name}</p>}
+                </div>
+        </div>
+    </Layout>
     );
 }
 

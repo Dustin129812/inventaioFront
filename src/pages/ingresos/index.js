@@ -60,7 +60,7 @@ export default function IngresosPage() {
       <div>
     <div>
       <button onClick={() => setShowModal(true)}>
-        Abrir modal de ingreso
+        +Agregar nuevo Ingreso
       </button>
 
       {showModal && (

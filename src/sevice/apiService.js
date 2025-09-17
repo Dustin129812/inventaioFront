@@ -118,3 +118,27 @@ export const expoExcel = async (data) => {
     alert("No se pudo generar el reporte. Revisa la conexión o el servidor.");
     }
 };
+export const ImportExcel = async (file) => {
+try {
+    const formData = new FormData();
+    formData.append('import_file', file); // 'import_file' es el nombre que espera Laravel
+
+    const response = await fetch(`${API_URL}/import-excel`, {
+        method: 'POST',
+        credentials: 'include', // si necesitas cookies/autenticación
+        body: formData, // NO usar JSON.stringify
+    });
+
+    if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Error al importar Excel');
+    }
+
+    const data = await response.json();
+    return data; // { message: 'Importación exitosa' }
+
+    } catch (error) {
+    console.error('Error al importar Excel:', error);
+    throw error;
+    }
+};

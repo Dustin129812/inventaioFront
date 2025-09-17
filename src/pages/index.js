@@ -1,7 +1,7 @@
 'use client';
 import styles from '../styles/login.module.css';
 import { useState } from 'react';
-import { login } from '@/sevice/authService'; 
+import { loginRequest} from '@/sevice/authService'; 
 import { useRouter } from 'next/router';
 
 export default function LoginPage() {
@@ -10,7 +10,7 @@ export default function LoginPage() {
   const router = useRouter();
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const result = await login({ email, password });
+    const result = await loginRequest( email, password );
     if (result) {
       router.push('/inicio');
       console.log('Login exitoso', result);

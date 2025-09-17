@@ -63,7 +63,7 @@ return (
         </button>
         <h2>Registrar Ingreso</h2>
 
-        {/* Fecha */}
+        
         <input
             type="date"
             name="fecha_ingreso"

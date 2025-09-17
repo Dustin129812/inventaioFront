@@ -59,7 +59,7 @@ export default function EnviosPage() {
       <div>
     <div>
       <button onClick={() => setShowModal(true)}>
-        Abrir modal de envio
+        +Agregar nuevo envio
       </button>
 
       {showModal && (

@@ -1,0 +1,70 @@
+
+/* Contenedor general del drawer */
+.drawer {
+  width: 220px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: #002B5B; /* azul principal */
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 15px;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Encabezado opcional (logo o título) */
+.header {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin-bottom: 25px;
+  text-align: center;
+  color: #93E286; /* verde acento */
+}
+
+/* Lista de navegación */
+.navList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  flex: 1;
+}
+
+/* Elementos del menú */
+.navItem {
+  margin-bottom: 12px;
+}
+
+/* Enlaces */
+.navLink {
+  display: block;
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #fff;
+  transition: background 0.3s, color 0.3s;
+}
+
+/* Hover efecto */
+.navLink:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #93E286;
+}
+
+/* Activo */
+.active {
+  background-color: #93E286;
+  color: #002B5B;
+  font-weight: bold;
+}
+
+/* Pie del drawer (ej. logout o ajustes) */
+.footer {
+  margin-top: auto;
+  font-size: 0.85rem;
+  text-align: center;
+  padding: 10px;
+  color: #ccc;
+}

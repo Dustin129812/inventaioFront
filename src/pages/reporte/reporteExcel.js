@@ -24,7 +24,11 @@ const descargarReporte = async () => {
 };
 
 return (
+    
     <div className={styles.container}>
+        <button className={styles.btnClose} onClick={onClose}>
+            ❌
+        </button>
         <label className={styles.label}>
         Tipo de reporte:
         <select
