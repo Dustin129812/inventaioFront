@@ -6,66 +6,74 @@ import { ImportExcel } from "@/sevice/apiService";
 import styles from "../../styles/inicio.module.css";
 
 
-export default function Inicio(){
-    const[showModal,setShowModal]=useState(false)
-    const [excel,setExcel]=useState(null)
+export default function Inicio() {
+    const [loading, setLoading] = useState(false)
+    const [showModal, setShowModal] = useState(false)
+    const [excel, setExcel] = useState(null)
 
     const handleFileChange = (e) => {
-    const file = e.target.files[0];
-    setExcel(file);
-    if(file){
-        importar(file);
-    }
-};
+        const file = e.target.files[0];
+        setExcel(file);
+        if (file) {
+            importar(file);
+        }
+    };
 
-const importar = async (file) => {
-    try {
-        const response = await ImportExcel(file);
-        alert(response.message || "Importación exitosa");
-    } catch (err) {
-        alert(err.error || err.message);
-    }
-};
+    const importar = async (file) => {
+        try {
+            setLoading(true)
+            const response = await ImportExcel(file);
+            alert(response.message || "Importación exitosa");
+        } catch (err) {
+            alert(err.error || err.message);
+        } finally {
+            setLoading(false)
+        }
+    };
     return (
         <Layout>
             <div className={styles.container}>
                 <h1 className={styles.title}>Bienvenido a la página de inicio</h1>
-
-                <div>
-                <button
-                    className={styles.button}
-                    onClick={() => setShowModal(true)}
-                >
-                    Reporte Excel
-                </button>
-
-                {showModal && (
-                    <div className={styles.modalOverlay}>
-                    <div className={styles.modalContent}>
-                        <ReporteExcel onClose={() => setShowModal(false)} />
+                {loading ? (
+                    <div>
+                        <h3>Cargando excel...</h3>
+                        {excel && <p className={styles.fileName}>Archivo seleccionado: {excel.name}</p>}
                     </div>
-                </div>
+                ) : (
+                    <div>
+                        <div>
+                            <button
+                                className={styles.button}
+                                onClick={() => setShowModal(true)}
+                            >
+                                Reporte Excel
+                            </button>
+                            {showModal && (
+                                <div className={styles.modalOverlay}>
+                                    <div className={styles.modalContent}>
+                                        <ReporteExcel onClose={() => setShowModal(false)} />
+                                    </div>
+                                </div>
+                            )}
+                        </div>
+                        <br />
+                        <div>
+                            <label htmlFor="excelUpload" className={styles.uploadBtn}>
+                                📂 Subir Excel
+                            </label>
+                            <input
+                                type="file"
+                                id="excelUpload"
+                                accept=".xls,.xlsx"
+                                style={{ display: "none" }}
+                                onChange={handleFileChange}
+                                disabled={loading}
+                            />
+                        </div>
+                    </div>
                 )}
             </div>
-            <br/>
-
-            <div>
-                <label htmlFor="excelUpload" className={styles.uploadBtn}>
-                    📂 Subir Excel
-                </label>
-
-                <input
-                    type="file"
-                    id="excelUpload"
-                    accept=".xls,.xlsx"
-                    style={{ display: "none" }}
-                    onChange={handleFileChange}
-                />
-
-                {excel && <p className={styles.fileName}>Archivo seleccionado: {excel.name}</p>}
-                </div>
-        </div>
-    </Layout>
+        </Layout>
     );
 }
 

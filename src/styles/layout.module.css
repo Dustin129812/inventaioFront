@@ -3,7 +3,7 @@
 }
 
 .main {
-  margin-left: 220px; /* mismo ancho del drawer */
+  margin-left: 200px; /* mismo ancho del drawer */
   padding: 20px;
   flex: 1;
   background-color: #f9f9f9; /* color claro para contraste */

@@ -12,10 +12,10 @@
 
 .modalContent {
   background: #fff;
-  padding: 30px;
+  padding: 10px;
   border-radius: 12px;
-  width: 90%;     /* ocupa el 90% del ancho disponible */
-  max-width: 800px; /* pero nunca pasa de 800px */
+  width:50%;     
+  max-width: 800px;
   box-shadow: 0 5px 15px rgba(0,0,0,0.2);
 }
 
@@ -63,11 +63,12 @@
 }
 .table td, 
 .table th {
-  border: 1px solid #ddd;
+  border: 1px solid #ffffff;
   padding: 10px;
-  max-width: 150px; /* 👈 limite de ancho */
+  max-width: 150px; 
   white-space: normal;
   word-wrap: break-word;
+  background-color: #0b3579;
 }
 
 .table select {

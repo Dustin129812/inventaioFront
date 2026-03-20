@@ -26,7 +26,7 @@ export default function EnviosPage() {
   const handleSearch = (e) => {
   const value = e.target.value.toLowerCase();
   setSearch(value);
-  setCurrentPage(1); // resetear a la primera página al buscar
+  setCurrentPage(1); 
 
   const filtered = envios.filter((envio) => {
     
@@ -58,7 +58,7 @@ export default function EnviosPage() {
     <Layout>
       <div>
     <div>
-      <button onClick={() => setShowModal(true)}>
+      <button onClick={() => setShowModal(true)} className={styles.button}>
         +Agregar nuevo envio
       </button>
 

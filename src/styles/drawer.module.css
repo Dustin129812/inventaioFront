@@ -1,7 +1,7 @@
 
 /* Contenedor general del drawer */
 .drawer {
-  width: 220px;
+  width: 200px;
   height: 100vh;
   position: fixed;
   top: 0;

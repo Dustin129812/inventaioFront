@@ -16,12 +16,19 @@
     font-weight: 500;
 }
 
-.select, 
+.select {
+    border: 1px solid #ccc;
+    padding: 6px 8px;
+    border-radius: 4px;
+    font-size: 14px;
+    background-color: white;
+} 
 .inputDate {
     border: 1px solid #ccc;
     padding: 6px 8px;
     border-radius: 4px;
     font-size: 14px;
+    
 }
 
 .dateContainer {

@@ -1,0 +1,59 @@
+.titleXL {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #002B5B;
+    margin-bottom: 0.5rem;
+}
+
+.titlelg {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #002B5B;
+    margin-bottom: 0.5rem;
+}
+
+.title-md {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color:#002B5B;
+}
+
+.title-sm {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color:#002B5B;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color:#6b7280;
+    margin-bottom: 0.5rem;
+}
+
+.text {
+    font-size: 1rem;
+    color: #1f2937;
+    margin-bottom: 0.75rem;
+}
+
+.text-small {
+    font-size: 0.875rem;
+    color: #6b7280;
+}
+
+.text-accent {
+    color:#93E286;
+    font-weight: 500;
+}
+
+.link {
+    color: #002B5B;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.link:hover {
+    color: #93E286;
+    text-decoration: underline;
+}
