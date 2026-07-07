@@ -54,7 +54,7 @@ export function AuthProvider({ children }) {
         localStorage.setItem("token", data.token);
         
         // Crear cookie para el middleware (expira en 1 día)
-        document.cookie = "isLoggedIn=true; path=/; max-age=86400; SameSite=Lax";
+        document.cookie = "isLoggedIn=true; path=/; max-age=86400; SameSite=Lax; Secure";
         
         await checkAuth();
     };
