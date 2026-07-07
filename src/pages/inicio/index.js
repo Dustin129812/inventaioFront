@@ -1,7 +1,7 @@
 "use client";
 import Layout from "../../layout/layout";
 import ReporteExcel from "../reporte/reporteExcel";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ImportExcel } from "@/sevice/apiService";
 import styles from "../../styles/inicio.module.css";
 import { useRouter } from "next/navigation";
@@ -21,7 +21,7 @@ export default function Inicio() {
     }, [router]);
 
     if (loadingPage) return <p>Cargando...</p>;
-    
+
     const handleFileChange = (e) => {
         const file = e.target.files[0];
         setExcel(file);
