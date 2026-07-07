@@ -4,13 +4,24 @@ import ReporteExcel from "../reporte/reporteExcel";
 import { useState } from "react";
 import { ImportExcel } from "@/sevice/apiService";
 import styles from "../../styles/inicio.module.css";
+import { useRouter } from "next/navigation";
 
 
 export default function Inicio() {
     const [loading, setLoading] = useState(false)
     const [showModal, setShowModal] = useState(false)
     const [excel, setExcel] = useState(null)
+    const router = useRouter();
+    const [loadingPage, setLoadingPage] = useState(true);
 
+    useEffect(() => {
+        meRequest()
+            .then(() => setLoadingPage(false)) // Si funciona, dejamos pasar
+            .catch(() => router.push("/")); // Si falla (401), al login
+    }, [router]);
+
+    if (loadingPage) return <p>Cargando...</p>;
+    
     const handleFileChange = (e) => {
         const file = e.target.files[0];
         setExcel(file);

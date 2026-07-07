@@ -12,5 +12,5 @@ export function middleware(request) {
 }
 
 export const config = {
-    matcher: ["/inicio", "/envios", "/productos", "/ingresos", "/reporte","/dasboard", "/admin"],
+   // matcher: ["/inicio", "/envios", "/productos", "/ingresos", "/reporte","/dasboard", "/admin"],
 };
