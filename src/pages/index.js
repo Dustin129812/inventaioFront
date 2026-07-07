@@ -1,25 +1,25 @@
 'use client';
 import styles from '../styles/login.module.css';
-import { useState, useContext } from 'react';
+import { useState } from 'react';
+import { loginRequest } from '@/sevice/authService';
 import { useRouter } from 'next/router';
-import { AuthContext } from '@/hooks/authContext';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const router = useRouter();
-  const { login } = useContext(AuthContext);
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
       setLoading(true);
-      await login(email, password);
-
-      setTimeout(() => {
-        router.push('/inicio');
-        console.log('Login exitoso', result);
-      }, 100);
+      const result = await loginRequest(email, password);
+      if (result) {
+        setTimeout(async()=>{
+          router.push('/inicio');
+          console.log('Login exitoso', result);
+        },100)
+      }
 
     } catch (error) {
       console.error('Error al iniciar sesión: ', error);

@@ -16,6 +16,7 @@ const saveToken = (data) => {
 
     if (token) {
         localStorage.setItem("token", token);
+        document.cookie = "isLoggedIn=true; path=/; max-age=86400; SameSite=Lax; Secure";
     } else {
         console.warn("Login exitoso, pero el backend no devolvió token.");
     }
@@ -24,6 +25,7 @@ const saveToken = (data) => {
 const removeToken = () => {
     if (typeof window === "undefined") return;
     localStorage.removeItem("token");
+    document.cookie = "isLoggedIn=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
 };
 
 const getAuthHeaders = () => {
@@ -32,7 +34,7 @@ const getAuthHeaders = () => {
     return {
         "Content-Type": "application/json",
         "Accept": "application/json",
-        ...(token && { "Authorization":` Bearer ${token}` }),
+        ...(token && { "Authorization": ` Bearer ${token}` }),
     };
 };
 
