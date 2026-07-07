@@ -1,0 +1,36 @@
+services:
+  inventory-web:
+    image: ghcr.io/dustin129812/inventory-web:latest
+    container_name: inventory-web
+    restart: unless-stopped
+
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+
+    networks:
+      - proxy
+
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxy"
+
+      # HTTP -> HTTPS
+      - "traefik.http.routers.inventory-web-http.rule=Host(`dustin.byronrm.com`)"
+      - "traefik.http.routers.inventory-web-http.entrypoints=web"
+      - "traefik.http.routers.inventory-web-http.middlewares=inventory-web-https-redirect"
+      - "traefik.http.middlewares.inventory-web-https-redirect.redirectscheme.scheme=https"
+
+      # HTTPS
+      - "traefik.http.routers.inventory-web.rule=Host(`dustin.byronrm.com`)"
+      - "traefik.http.routers.inventory-web.entrypoints=websecure"
+      - "traefik.http.routers.inventory-web.tls=true"
+      - "traefik.http.routers.inventory-web.tls.certresolver=letsencrypt"
+
+      # Internal Next.js port
+      - "traefik.http.services.inventory-web.loadbalancer.server.port=3000"
+
+networks:
+  proxy:
+    external: true
